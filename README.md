@@ -1,46 +1,54 @@
-# FitAI Pro local API
+# FitAI Pro
 
-The preview uses Python 3.12 and PostgreSQL 18. The frontend proxies /api/v1 to 127.0.0.1 port 8110. Run the following from backend in PowerShell 7. The database script creates a new local cluster and generates a password only for first setup. It listens on loopback port 55438.
+[Phase 16](docs/memberships.md) local development. Use Node 24 and npm from frontend/.
 
-    python -m venv .venv
-    .venv/Scripts/python.exe -m pip install -r requirements.txt
-    ./local-db.ps1
-    .venv/Scripts/python.exe -m alembic upgrade head
-    .venv/Scripts/python.exe -m pytest -q
-    .venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8110 --no-proxy-headers
+```powershell
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev -- -H 127.0.0.1 -p 3100
+```
 
-In another terminal run npm.cmd run build followed by npm.cmd start -- -H 127.0.0.1 -p 3100 from frontend. Open http://127.0.0.1:3100/register. The Origin must match APP_ORIGIN in backend/.env exactly. See http://127.0.0.1:8110/docs for the OpenAPI contract.
+Visit http://127.0.0.1:3100. For registration and login, follow the [local API setup](backend/README.md) first. See frontend/.env.example for the optional public origin. Never put provider keys in NEXT_PUBLIC variables.
 
-Profiles and session records persist in PostgreSQL. Roles are user and admin. Registration cannot set an admin role. Admin stats require an authenticated admin. Signed-in plans and daily nutrition persist in PostgreSQL. Community posts are stored in PostgreSQL. See [Phase 9](../docs/phase-9.md) for administrator setup and scope.
+For production checks run npm.cmd run build then npm.cmd start -- -H 127.0.0.1 -p 3100. Set $env:TEST_URL = "http://127.0.0.1:3100" in the test terminal. In another terminal run npm.cmd test from frontend with Microsoft Edge installed. The browser suite writes review images to docs/. Set TEST_URL to test another local port.
 
-Local development only. Use throwaway credentials. The local database initializer uses its cluster owner account. Production needs separate restricted roles, HTTPS, Secure cookies, shared throttling, a secrets manager and a deployment security review. Do not commit .env or .pgdata.
+## Architecture
 
-Stop the isolated database from backend after shutting down the API with
+- frontend/src/app handles the root layout, static route generation, metadata and shared responsive styles.
+- components holds public navigation, forms and homepage sections. features contains the interactive exercise catalog, muscle selector, community feed, dashboard and lazy chart. lib/data.ts is the sample content and route registry.
+- frontend/public holds optimized WebP files. See docs/assets.md for provenance.
+- [Backend setup](backend/README.md) describes PostgreSQL migrations, API startup and local account tests.
 
-    & 'C:/Program Files/PostgreSQL/18/bin/pg_ctl.exe' -D .pgdata stop
+## Scope checklist
+- [x] Next.js foundation, local fonts and reusable dark theme
+- [x] Eight public screens including account form previews
+- [x] Ten member-only dashboard views with server-side session checks
+- [x] Responsive layouts and motion preferences
+- [x] 1,016 catalog entries, 143 local demonstrations and 873 YouTube assignments, muscle and equipment filtering, two illustrated body maps with 22 selectable groups
+- [x] Single-session builder, editable order, sets and reps, and live set tracking
+- [x] Weekly calendar, members-only community and metric plate calculator
+- [x] User authorized Phase 2
+- [x] FastAPI, PostgreSQL, Alembic, registration, login, logout, profile and protected admin stats
+- [x] Profile editing, weekly training goals, account workout sync and completed session history
+- [x] Training preferences, one-time recovery codes, password changes, nutrition diary, weekly activity and goal progress
+- [x] Administration, user access, editorial publishing, reporting, settings and audit log
+- [x] Database-backed exercise library, filtering, training details and administrator create, edit, archive and restore
+- [x] Interactive 3D anatomy, named region picking, muscle details, exercise mapping, instructor steps, local speed controls, three narrated 3D exercise illustrations
+- [ ] Professional review of example training guidance and anatomy and exact instructor clips for outstanding variations
+- [x] Workout analytics, private measurements, achievements and meal calendar
+- [x] Local coach, browser voice, community publishing and moderation
+- [x] Public pricing, membership limits, business workspaces, local billing simulation and member alerts
+- [ ] Stripe end-to-end sandbox validation with provider credentials
+- [ ] Production security, accessibility and deployment review
 
-## Training data
+Use fictional inputs only. Registration stores local accounts and hashed passwords. Public visitors can browse videos, both 2D muscle maps and resources. All dashboard routes require a valid login, including the 3D explorer, workout tools, AI companion and community. The server validates the root-scoped HttpOnly session with the API. Older API-only cookies require a fresh login. Signed-in users have an active workout, saved plans and a calendar in PostgreSQL. The final set records a snapshot of the plan and elapsed time. The overview shows the latest 30 sessions. Progress lists the complete workout history. Animations follow the device reduced-motion preference. Staff sessions open the standalone admin workspace. Community posts, likes and comments persist in PostgreSQL. Active timers are local to the page. Signed-in meals and hydration are saved by date using Save diary. Fitness imagery is illustrative.
 
-Migration 002_training adds one active plan and training preferences per account and an append-only list of completed sessions. GET /api/v1/training returns the current plan, goal, days and latest 30 completions. PUT /api/v1/preferences edits display name, experience, goal and training days. PUT /api/v1/plan replaces the active workout. POST /api/v1/history records an independent snapshot of the finished workout. Each route requires the current session. Catalog indexes must stay stable. Concurrent edits across tabs use last write wins.
+[Phase 20 tracking tests and limitations](docs/phase-20.md)
 
-From frontend run node tests/accounts.mjs for a browser round trip and node tests/hero.mjs for automatic rotation and pause. The account test creates a fictional local account.
+[Phase 21 camera tracking results and limitations](docs/phase-21.md)
 
-## Recovery and account data
+[Phase 22 frame loss and camera recovery tests](docs/phase-22.md)
 
-Apply migration 003_account_features before starting the new API. In Profile & Settings, confirm the current password and generate a recovery code. Save it in a secure location outside the app. Only its digest is stored. A new code invalidates the previous code. Forgot password on the login page accepts the code, email and a new password. Password changes and resets revoke all sessions and the code. There is no email delivery or recovery without a previously generated code.
+[Phase 23 tracking and camera review](docs/phase-23.md)
 
-Signed-in profiles store optional training preferences. GET and PUT /api/v1/nutrition/{day} read and replace a local calendar day's meal entries and hydration. GET /api/v1/activity reports completed workouts from the last 31 days. The dashboard groups them by the browser's local dates for this week and the three preceding weeks. The weekly target uses current settings. The test suite runs with fictional account data.
-
-## Phase 3 exercise library
-
-Apply Alembic through 004_library. Its compressed snapshot seeds 1,016 exercises with stable IDs starting at zero. Existing plans retain their references. Do not regenerate an applied migration. seed_library.py documents the initial mapping from the bundled data. Future content edits belong in the editor or a new migration.
-
-From a trusted local PowerShell terminal in backend, run the following command to create a dedicated administrator. Credentials are entered interactively. The command cannot promote existing accounts.
-
-    .venv/Scripts/python.exe create_admin.py
-
-Sign in at http://127.0.0.1:3100/login and open Exercises > Manage exercises. Create a record with the 11-character YouTube ID, title and creator. The editor accepts comma-separated secondary muscles and one instruction per line. Choose an existing record to update it. Delete archives it and Restore publishes it again. Archived records are excluded from active plans and shown as archived in history. Saving edits checks the revision. Reload other open tabs to see changes. The editor checks the video ID format. Check playback and exercise form manually before publishing.
-
-Public GET /api/v1/exercises accepts q, muscle, equipment, category, difficulty, limit and offset. The frontend filters the lightweight /api/v1/exercises/index response locally, then loads /api/v1/exercises/{id} when details open. If the API cannot be reached, the bundled snapshot is read-only and may be stale. All administrative writes enforce the admin role on the server.
-
-Run .venv/Scripts/python.exe -m pytest -q against a seeded local QA database. The optional .venv/Scripts/python.exe -m tests.editor_browser check uses the local preview and removes the temporary administrator and test exercise afterward.
+[Phase 24 personal range calibration and remaining errors](docs/phase-24.md)

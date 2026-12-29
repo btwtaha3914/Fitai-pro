@@ -1,0 +1,340 @@
+.discover {
+  margin-block: clamp(65px, 8vw, 125px);
+  scroll-margin-top: 30px;
+}
+.duoShow,
+.tourStage {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(28px, 6vw, 100px);
+  align-items: center;
+}
+.discover h2,
+.startBand h2 {
+  font-size: clamp(45px, 5.6vw, 88px);
+  line-height: 0.96;
+  margin: 16px 0 22px;
+}
+.discover p,
+.endCols p {
+  line-height: 1.75;
+  color: #b4b5b9;
+  max-width: 48ch;
+  margin: 12px 0 24px;
+}
+.clipList button,
+.clipScreen figcaption,
+.tourMeta,
+.questions summary,
+.endNote {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+.clipList button {
+  padding: 17px 8px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  text-align: left;
+  transition:
+    padding 0.3s,
+    color 0.3s;
+}
+.clipList button:hover,
+.clipList button[aria-pressed="true"] {
+  color: var(--accent);
+  padding-left: 18px;
+}
+.clipList strong {
+  flex: 1;
+}
+.clipList span,
+.clipList small,
+.clipScreen span,
+.endNote {
+  font-size: 13px;
+  color: #a5a6ab;
+}
+.clipScreen,
+.tourArt {
+  overflow: hidden;
+  border-radius: 24px;
+  background: #18191b;
+  border: 1px solid #ffffff1c;
+}
+.clipScreen video {
+  width: 100%;
+  aspect-ratio: 1.28;
+  object-fit: contain;
+  background: #080809;
+}
+.clipScreen figcaption {
+  padding: 20px 24px;
+}
+.tourBox,
+.startBand {
+  padding: clamp(22px, 5vw, 75px);
+  border-radius: 28px;
+  border: 1px solid #ffffff1a;
+  background:
+    radial-gradient(ellipse at top right, #64271077, transparent 60%),
+    linear-gradient(115deg, #17181a, #0f0f11);
+  position: relative;
+  overflow: hidden;
+}
+.tourBox:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 55px,
+    #ffffff05 56px 57px
+  );
+  pointer-events: none;
+}
+.tourButtons,
+.tourButtons button,
+.tourArt strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tourButtons {
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+.tourButtons button {
+  border-radius: 100px;
+  border: 1px solid #ffffff25;
+  padding: 11px 22px;
+}
+.tourButtons button[aria-pressed="true"] {
+  background: var(--accent);
+  color: #110e09;
+  border-color: transparent;
+}
+.tourStage {
+  grid-template-columns: 1.1fr 1fr;
+}
+.tourStage h3 {
+  font-size: clamp(28px, 3vw, 46px);
+  line-height: 1.08;
+}
+.tourArt {
+  padding: clamp(15px, 3vw, 38px);
+  background: linear-gradient(145deg, #252629, #111214);
+  box-shadow: 0 25px 60px #0004;
+}
+.tourMeta {
+  font-size: 18px;
+  font-weight: 700;
+}
+.tourMeta small {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #bbb;
+}
+.tourDays,
+.tourBars,
+.repCircle {
+  height: 132px;
+  margin: 24px auto;
+  display: flex;
+  gap: 2%;
+  align-items: center;
+}
+.tourDays > div {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  background: #ffffff09;
+  padding: 14px 0;
+  color: #999;
+}
+.tourDays .active {
+  background: #ff751820;
+  color: #ff873c;
+}
+.tourDays i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.tourBars {
+  align-items: end;
+  gap: 5%;
+}
+.tourBars i {
+  flex: 1;
+  background: linear-gradient(#ff9f5e, #ef5710);
+  border-radius: 6px 6px 0 0;
+  transform-origin: bottom;
+  animation: growBar 0.65s both;
+}
+.tourArt strong {
+  font-size: 13px;
+  color: #cbccd1;
+}
+.tourArt svg {
+  color: #bcec60;
+}
+.repCircle {
+  width: 132px;
+  flex-direction: column;
+  justify-content: center;
+  border: 6px solid var(--accent);
+  border-right-color: #ffffff15;
+  border-radius: 50%;
+}
+.repCircle b {
+  font-size: 26px;
+}
+.tourStage,
+.clipScreen {
+  animation: discoverIn 0.52s ease-out;
+}
+@keyframes discoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes growBar {
+  from {
+    transform: scaleY(0);
+  }
+}
+.questions {
+  align-items: start;
+}
+.questions details {
+  border-bottom: 1px solid var(--line);
+}
+.questions summary {
+  cursor: pointer;
+  padding: 21px 0;
+  font-weight: 650;
+  font-size: 17px;
+  list-style: none;
+}
+.questions svg {
+  flex: none;
+  color: var(--accent);
+  transition: transform 0.3s;
+}
+.questions details[open] svg {
+  transform: rotate(45deg);
+}
+.startBand {
+  background:
+    linear-gradient(90deg, #0e0e10 10%, #0e0e1070 85%),
+    url(/hero.webp) right 35% / cover;
+}
+.startBand .actions {
+  flex-wrap: wrap;
+}
+.siteEnd {
+  padding: 56px 0 24px;
+}
+.endCols {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 0.85fr;
+  gap: 36px;
+}
+.endCols > div {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+}
+.endCols strong {
+  font:
+    italic 800 34px "Barlow Condensed",
+    sans-serif;
+  text-transform: uppercase;
+}
+.endCols b {
+  font-size: 12px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 6px;
+}
+.endCols p {
+  max-width: 28ch;
+  margin: 0;
+}
+.endNote {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+@media (max-width: 850px) {
+  .duoShow,
+  .tourStage {
+    grid-template-columns: 1fr;
+  }
+  .endCols {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tourButtons button {
+    padding: 9px 13px;
+  }
+  .discover p {
+    max-width: 100%;
+  }
+}
+@media (max-width: 550px) {
+  .tourButtons button svg,
+  .clipList span {
+    display: none;
+  }
+  .tourButtons button {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+  .tourArt strong,
+  .clipScreen span {
+    font-size: 11px;
+  }
+  .clipScreen figcaption {
+    padding: 13px;
+  }
+  .tourDays {
+    height: 108px;
+  }
+  .endCols {
+    gap: 30px 14px;
+  }
+  .endNote {
+    font-size: 12px;
+  }
+  .discover h2,
+  .startBand h2 {
+    font-size: 40px;
+  }
+  .questions summary {
+    font-size: 15px;
+  }
+  .startBand .actions {
+    gap: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tourStage,
+  .clipScreen,
+  .tourBars i {
+    animation: none;
+  }
+}
+
+[data-motion="off"] :is(.tourStage, .clipScreen, .tourBars i) {
+  animation: none;
+}

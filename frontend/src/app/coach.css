@@ -1,0 +1,440 @@
+.coachPane {
+  border: 1px solid #ffffff20;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #1b1d21, #101113);
+  overflow: hidden;
+  min-width: 0;
+}
+.coachPane header,
+.coachTools,
+.coachLinks,
+.coachMove,
+.coachMove button,
+.coachPane form,
+.suggestions,
+.coachTools button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.coachPane header {
+  position: static;
+  flex-wrap: wrap;
+  padding: 22px clamp(14px, 3vw, 38px);
+  background: radial-gradient(circle at 0 0, #ff612129, transparent 54%);
+  border-bottom: 1px solid #ffffff17;
+}
+.coachPane h2 {
+  font-size: clamp(24px, 3vw, 38px);
+  margin: 0;
+}
+.coachTools {
+  margin-left: auto;
+}
+.soundOrb {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  height: 54px;
+  width: 54px;
+  color: white;
+  background: radial-gradient(circle at 25% 20%, #ffaf79, #fc591b 45%, #6a1d00);
+  animation: glowCoach 3s infinite alternate;
+}
+@keyframes glowCoach {
+  to {
+    box-shadow: 0 0 35px #ff672870;
+  }
+}
+.coachBody {
+  padding: 0 clamp(14px, 3vw, 38px) 22px;
+}
+.thread {
+  height: clamp(310px, 48vh, 650px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 18px 0;
+}
+.greeting {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding: 6%;
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, #101114 15%, #14151990 70%, #10111430),
+    url(/eclipse.webp) right 28% / cover;
+}
+.greeting h3 {
+  max-width: 13ch;
+  font-size: clamp(32px, 4.5vw, 68px);
+  line-height: 1;
+  margin: 14px 0;
+}
+.greeting p {
+  max-width: 38ch;
+  color: #eee;
+}
+.coachPane small {
+  display: block;
+  color: #bcbec5;
+  font-size: 12px;
+}
+.exchange {
+  overflow-wrap: anywhere;
+  animation: coachRise 0.32s ease-out;
+}
+@keyframes coachRise {
+  from {
+    transform: translateY(10px);
+    opacity: 0.2;
+  }
+}
+.coachPane .ask {
+  margin: 12px 0 18px auto;
+  width: fit-content;
+  max-width: 86%;
+  background: #ff6728;
+  color: #140e09;
+  border-radius: 18px 18px 3px 18px;
+  padding: 10px 17px;
+}
+.answer {
+  max-width: 760px;
+  background: #202328;
+  padding: 18px;
+  border-radius: 4px 18px 18px;
+}
+.answer > small,
+.greeting small,
+.thinking,
+.coachLinks a {
+  color: #ff8957;
+}
+.answer p {
+  white-space: pre-line;
+  color: #eee;
+  line-height: 1.65;
+  margin: 10px 0;
+}
+.coachLinks,
+.suggestions {
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+.coachMove {
+  justify-content: space-between;
+  border-top: 1px solid #ffffff19;
+  padding: 9px 0;
+}
+.coachMove button {
+  text-align: left;
+  min-width: 0;
+}
+.coachMove img {
+  width: 54px;
+  height: 46px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.coachStat meter {
+  width: 100%;
+  accent-color: #ff6728;
+}
+.coachPane form {
+  padding: 8px 14px;
+  background: #090a0b;
+  border: 1px solid #ffffff28;
+  border-radius: 18px;
+  margin: 12px 0;
+}
+.coachPane form:focus-within {
+  border-color: #ff6728;
+}
+.coachPane form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 10px 0;
+}
+.coachPane form button:last-child,
+.coachPane [aria-pressed="true"] {
+  color: #ff763c;
+}
+.coachPane button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 650px) {
+  .coachTools {
+    margin: 0;
+  }
+  .coachPane header {
+    gap: 8px;
+  }
+  .soundOrb {
+    width: 38px;
+    height: 38px;
+  }
+  .answer {
+    padding: 12px;
+  }
+  .suggestions {
+    flex-wrap: nowrap;
+    overflow: auto;
+  }
+  .suggestions button {
+    white-space: nowrap;
+    flex: none;
+  }
+  .coachMove img {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .exchange,
+  .soundOrb {
+    animation: none;
+  }
+}
+
+.formLab {
+  padding: 16px clamp(14px, 3vw, 38px);
+  border-bottom: 1px solid #ffffff20;
+  background: linear-gradient(106deg, #ff701518, transparent);
+}
+.formLab summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #ffae78;
+}
+.labInner,
+.labView,
+.labTabs,
+.streakWeek {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+.labInner * {
+  min-width: 0;
+  max-width: 100%;
+}
+.formLab input,
+.formLab select {
+  display: block;
+  background: #101114;
+  color: white;
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+}
+.formLab input:not([type="file"]) {
+  flex: 1 1 220px;
+}
+.labTabs {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+}
+.labTabs button,
+.streakWeek > div {
+  padding: 12px;
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+  text-align: left;
+}
+.labTabs button[aria-pressed="true"],
+.streakWeek [data-done="true"] {
+  background: #ff842e;
+  color: #101010;
+}
+.labView {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+}
+.labView video {
+  width: 100%;
+  max-height: 350px;
+  background: black;
+  border-radius: 12px;
+}
+.labInner p {
+  margin: 12px 0;
+  color: #e6e7e8;
+}
+.formCaption {
+  font-size: 14px;
+  padding: 10px;
+  background: black;
+  border-left: 3px solid #ff842e;
+}
+.streakWeek {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.streakWeek > div {
+  text-align: center;
+  padding: 8px 0;
+}
+.streakWeek strong {
+  display: block;
+}
+@media (max-width: 720px) {
+  .labView {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compareForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0;
+}
+.compareForm figure {
+  background: #0d1013;
+  border-radius: 12px;
+  padding: 8px;
+  margin: 0;
+}
+.compareForm figcaption {
+  font-size: 13px;
+  font-weight: 700;
+}
+.compareForm svg {
+  width: 100%;
+  max-height: 122px;
+}
+
+.bodyTracker {
+  width: 100%;
+  min-width: 0;
+  margin: 14px 0;
+  border: 1px solid #ff923d55;
+  background: linear-gradient(140deg, #291c15, #111315 45%);
+  color: white;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.bodyTracker summary {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px;
+  color: #ffb783;
+}
+.trackPanel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 16px 16px;
+}
+.trackPanel > * {
+  min-width: 0;
+}
+.bodyTracker .trackPanel p,
+.bodyTracker .trackPanel small {
+  margin: 0;
+  color: #dedddd;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.trackPanel [hidden] {
+  display: none !important;
+}
+.trackScreen {
+  position: relative;
+}
+.trackScreen canvas {
+  width: 100%;
+  max-height: 55vh;
+  object-fit: contain;
+  border-radius: 14px;
+  background: black;
+}
+.trackScreen canvas + canvas {
+  position: absolute;
+  right: 8px;
+  bottom: 10px;
+  width: 30%;
+  max-height: 20vh;
+  border: 1px solid #777;
+}
+.trackPanel [role="status"]:not(:empty) {
+  border-left: 3px solid #ff802d;
+  padding: 10px;
+  background: #ffffff0c;
+}
+.trackActions,
+.angleGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+.bodyTracker .trackActions button {
+  margin: 0;
+  min-width: 0;
+  width: auto;
+  white-space: normal;
+  font-size: 14px;
+  padding: 10px 14px;
+}
+.bodyTracker .trackActions [aria-pressed="true"] {
+  background: #ff842a;
+  color: #121212;
+}
+.angleGrid > div {
+  flex: 1 1 75px;
+  background: #ffffff0b;
+  border-radius: 10px;
+  padding: 8px;
+  text-align: center;
+}
+.angleGrid b {
+  display: block;
+  font-size: 19px;
+}
+
+.trackMeter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #ffffff0d;
+  border-radius: 14px;
+  padding: 12px;
+}
+.trackMeter output {
+  font-size: 20px;
+  font-weight: 750;
+  color: #ffad79;
+  font-variant-numeric: tabular-nums;
+}
+
+.easyCoach {
+  padding: 16px clamp(14px, 3vw, 26px);
+  border-block: 1px solid #828b9738;
+  background: linear-gradient(108deg, #89c73910, transparent);
+}
+.easyCoach strong {
+  font-size: 1.07rem;
+}
+.easyCoach p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin: 4px 0 12px;
+}
+.easyCoach .pActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.easyCoach .chip {
+  min-height: 38px;
+}

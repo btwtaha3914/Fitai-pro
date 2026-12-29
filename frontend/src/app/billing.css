@@ -1,0 +1,215 @@
+.billing {
+  display: grid;
+  gap: 16px;
+  border: none;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  --edge: color-mix(in srgb, currentColor 16%, transparent);
+  --wash: color-mix(in srgb, currentColor 4%, transparent);
+}
+.billing * {
+  min-width: 0;
+}
+.billBox,
+.billReview,
+.billCards > * {
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  padding: clamp(16px, 2vw, 28px);
+  background: var(--wash);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.billHero {
+  background:
+    radial-gradient(ellipse at right top, #ff691c36, transparent 65%),
+    var(--wash);
+}
+.billHero h2 {
+  font-size: clamp(32px, 4vw, 58px);
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.billing :is(h3, p) {
+  margin: 0;
+  line-height: 1.5;
+}
+.billing p,
+.billing small {
+  font-size: 14px;
+  opacity: 0.82;
+}
+.billRow,
+.billBadge,
+.billActions,
+.billFields,
+.billLine summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.billRow,
+.billLine summary {
+  justify-content: space-between;
+}
+.billBadge,
+.billNotice {
+  padding: 12px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  width: fit-content;
+}
+.billNotice {
+  background: #252322;
+  color: #fff;
+  border-left: 3px solid #ff7936;
+  position: sticky;
+  top: 76px;
+  z-index: 3;
+}
+.billNotice:empty {
+  display: none;
+}
+.billCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 174px), 1fr));
+  gap: 12px;
+}
+.billCards > * {
+  text-align: left;
+  color: inherit;
+  gap: 8px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.billCards strong {
+  font-size: clamp(22px, 2vw, 32px);
+  letter-spacing: -0.04em;
+}
+.billing button,
+.billLine summary {
+  cursor: pointer;
+}
+.billing button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.billing button[aria-pressed="true"],
+.billCards button:hover {
+  border-color: #ff7936;
+  background: #ff79231c;
+  box-shadow: inset 0 0 0 1px #ff7936;
+}
+.billing :is(input, select) {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--edge);
+  color: inherit;
+  background: var(--wash);
+  font: inherit;
+}
+.billing select option {
+  background: #181818;
+  color: white;
+}
+.billRow input,
+.billRow select,
+.billFields label {
+  flex: 1 1 150px;
+}
+.billFields {
+  align-items: end;
+}
+.billing label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.billLine {
+  border-top: 1px solid var(--edge);
+  padding: 14px 0;
+}
+.billLine small {
+  display: block;
+  margin-top: 6px;
+}
+.billLine[open] {
+  display: grid;
+  gap: 16px;
+}
+.billLine summary span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.billing .chip {
+  max-width: 100%;
+  white-space: normal;
+}
+.billing button:focus-visible {
+  outline: 2px solid #ffa667;
+  outline-offset: 3px;
+}
+
+.pricing {
+  padding-block: clamp(44px, 6vw, 94px);
+}
+.pricing h1 {
+  font-size: clamp(48px, 7vw, 100px);
+  margin: 20px 0;
+}
+.priceGrid {
+  margin: 32px 0;
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+}
+.priceGrid strong {
+  font-size: clamp(32px, 3vw, 50px);
+  letter-spacing: -0.05em;
+}
+.priceGrid article[data-plan="Premium"] {
+  background: linear-gradient(155deg, #482512, #151415 46%);
+  border-color: var(--accent);
+}
+.priceGrid li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-block: 6px;
+}
+.priceGrid li svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.priceGrid ul {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.priceGrid p,
+.pricing > p {
+  color: #bbb;
+}
+.priceGrid .more {
+  font-size: 14px;
+}
+.pricing [aria-pressed="true"] {
+  background: var(--accent);
+  color: #111;
+}
+@media (min-width: 900px) and (max-width: 1200px) {
+  header nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  header .logo {
+    width: 138px;
+  }
+}

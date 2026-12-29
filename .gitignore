@@ -20,3 +20,5 @@ backend/.media/
 .release/
 .vercel/
 .vercel-fitai-auth/
+
+/postgres.log

@@ -1,0 +1,631 @@
+.mhBar,
+.memberBody,
+.planDialog {
+  --tone: #ff853e;
+  --tint: 255, 117, 40;
+}
+.mhBar:not([data-level="Basic"]),
+.memberBody:not([data-tier="Basic"]),
+.planDialog:has(.planTile:nth-child(2)[data-selected="true"]) {
+  --tone: #c5a7ff;
+  --tint: 172, 125, 255;
+}
+.dash:has(.mhBar[data-level="Premium"]) {
+  --accent: #c3a1ff;
+  background:
+    radial-gradient(ellipse at 68% 0, #251831, transparent 62%), #0b0b0e;
+}
+.dash:has(.mhBar[data-level="Premium"]) aside a[aria-current] {
+  background: #c5a7ff;
+  color: #15111e;
+}
+.mhBar,
+.mhCard,
+.mhWelcome,
+.mhPreview,
+.mhLinks a {
+  border: 1px solid #ffffff1a;
+  border-radius: 22px;
+  min-width: 0;
+  background: #161619;
+  overflow-wrap: anywhere;
+}
+.mhBar {
+  padding: 14px 20px;
+  margin-bottom: 18px;
+  background: linear-gradient(110deg, rgba(var(--tint), 0.09), #121215);
+}
+.mhRow,
+.mhTags,
+.mhLabel,
+.mhTabs,
+.mhReveal,
+.mhFocus,
+.mhLinks a,
+.mhSetup a,
+.mhNumbers {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mhRow {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.mhBar button,
+.mhTabs button,
+.mhWeek button {
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 650;
+  background: #ffffff08;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.mhBar .mhBadge,
+.mhRow .mhUpgrade,
+.mhLabel,
+.mhFocus svg,
+.mhLinks svg,
+.mhCard > svg,
+.mhWelcome h2 em {
+  color: var(--tone);
+}
+.mhBar .mhBadge {
+  background: rgba(var(--tint), 0.13);
+  border: 1px solid rgba(var(--tint), 0.3);
+}
+.mhBar button:hover,
+.mhWeek button:hover,
+.mhTabs button:hover,
+.mhTabs [aria-pressed="true"] {
+  background: #ffffff18;
+}
+.mhMeters {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid #ffffff12;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.mhMeters .mhRow,
+.mhWeek > .mhRow:last-of-type,
+.mhTags,
+.mhNumbers span,
+.mhFocus small,
+.mhBar small {
+  font-size: 12px;
+  color: #bbb9c4;
+}
+.mhMeters b,
+.mhWeek b {
+  color: #fff;
+}
+.mhMeters [data-full="true"] small {
+  color: #ffb086;
+}
+.mhMeters [data-full="true"] {
+  --tone: #ff9253;
+}
+.mhMeters progress,
+.mhWeek progress {
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  display: block;
+  margin: 8px 0 2px;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff17;
+}
+.mhMeters progress::-webkit-progress-bar,
+.mhWeek progress::-webkit-progress-bar {
+  background: transparent;
+}
+.mhMeters progress::-webkit-progress-value,
+.mhWeek progress::-webkit-progress-value {
+  background: var(--tone);
+  border-radius: 8px;
+  transition: width 0.45s;
+}
+.mhMeters progress::-moz-progress-bar,
+.mhWeek progress::-moz-progress-bar {
+  background: var(--tone);
+}
+.memberHome,
+.mhLead,
+.mhPair,
+.mhSetup > div:last-child,
+.mhLinks,
+.mhPreview {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.mhLead {
+  grid-template-columns: 1.25fr 1fr;
+}
+.mhPlus .mhLead {
+  grid-template-columns: 1fr 1.1fr;
+}
+.mhPair {
+  grid-template-columns: 1.25fr 1fr;
+}
+.mhPair > * {
+  min-width: 0;
+}
+.mhCard,
+.mhWelcome,
+.mhPair .session {
+  padding: clamp(18px, 2.1vw, 32px);
+}
+.mhWelcome {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 320px;
+  gap: 15px;
+  background: #191719;
+}
+.mhWelcome:before,
+.mhWelcome:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.mhWelcome:before {
+  background:
+    linear-gradient(90deg, #09090bf7 0%, #09090bba 44%, #0a0a0a21 90%),
+    url("/hero.webp") 62% 34% / cover;
+  animation: mhPan 17s ease-in-out infinite alternate;
+}
+.mhWelcome:after {
+  background: radial-gradient(
+    ellipse at 0% 100%,
+    rgba(var(--tint), 0.26),
+    transparent 70%
+  );
+  border-radius: inherit;
+}
+.mhPlus .mhWelcome:before {
+  background:
+    linear-gradient(110deg, #0c0716 9%, #190c30bd 51%, #32135950),
+    url("/eclipse.webp") center / cover;
+}
+.memberHome .mhWelcome h2 {
+  font-size: clamp(40px, 4.6vw, 76px);
+  max-width: 12ch;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.mhWelcome .btn {
+  background: var(--tone);
+  color: #100d0a;
+}
+.mhTags {
+  flex-wrap: wrap;
+}
+.mhTags span {
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #ffffff12;
+  backdrop-filter: blur(9px);
+}
+.mhLabel {
+  color: var(--tone);
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 11px;
+  font-weight: 800;
+}
+.mhCard h3,
+.mhPreview h3 {
+  font-size: clamp(24px, 2vw, 32px);
+  margin: 6px 0 0;
+  line-height: 1.05;
+}
+.mhCard p,
+.mhPreview p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #c6c4cd;
+  margin: 12px 0 18px;
+}
+.mhWeek {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  background: linear-gradient(140deg, #1c1c22, #111114);
+}
+.mhWeek button:disabled {
+  opacity: 0.28;
+}
+.mhWeek .mhRow button {
+  padding: 7px;
+}
+.mhDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.mhDays button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 11px 0;
+  font-size: 16px;
+}
+.mhDays small {
+  font-size: 10px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.mhDays button[aria-pressed="true"],
+.mhDays button[aria-pressed="true"] b {
+  background: var(--tone);
+  color: #141216;
+}
+.mhDays i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+.mhDays i[data-mark="set"] {
+  border: 1px solid currentColor;
+}
+.mhDays i[data-mark="done"] {
+  background: currentColor;
+}
+.mhFocus {
+  padding: 12px 0;
+  font-size: 14px;
+  border-block: 1px solid #ffffff12;
+}
+.mhFocus div {
+  min-width: 0;
+}
+.mhFocus small {
+  display: block;
+  margin-top: 4px;
+}
+.mhFocus a {
+  margin-left: auto;
+  padding: 6px;
+}
+.mhNumbers {
+  justify-content: space-between;
+  margin-top: 7px;
+}
+.mhNumbers b {
+  font-size: 23px;
+  display: block;
+}
+.mhSetup > div:last-child,
+.mhLinks {
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  margin-top: 14px;
+}
+.mhSetup a,
+.mhLinks a {
+  font-size: 14px;
+  padding: 12px;
+  background: #ffffff08;
+  border-radius: 12px;
+  transition:
+    transform 0.25s,
+    background 0.25s;
+}
+.mhSetup a:hover,
+.mhLinks a:hover {
+  transform: translateY(-3px);
+  background: rgba(var(--tint), 0.13);
+}
+.mhSetup i {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  color: #161619;
+  background: var(--tone);
+  font-weight: bold;
+}
+.mhSetup [data-ok="true"] i {
+  background: #99e2c3;
+}
+.mhSetup a > svg,
+.mhLinks a > svg:last-child {
+  margin-left: auto;
+}
+.mhLinks {
+  margin: 0;
+  gap: 12px;
+}
+.mhLinks a {
+  padding: 19px 14px;
+  background: linear-gradient(125deg, rgba(var(--tint), 0.11), #15131c);
+}
+.mhCoach {
+  background:
+    radial-gradient(
+      ellipse at right top,
+      rgba(var(--tint), 0.18),
+      transparent 70%
+    ),
+    #141416;
+}
+.mhPair .session {
+  border-radius: 22px;
+  background-position: center;
+  background-size: cover;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.mhTabs {
+  margin: 15px 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mhTabs [aria-pressed="true"] {
+  color: var(--tone);
+  box-shadow: inset 0 0 0 1px rgba(var(--tint), 0.55);
+}
+.mhPreview {
+  grid-template-columns: 36% 1fr;
+  align-items: center;
+  padding: 20px;
+  background: linear-gradient(125deg, #1e1e22, #111113);
+  margin-bottom: 16px;
+}
+.mhExplore .mhPreview {
+  margin-bottom: 0;
+}
+.mhArt {
+  display: grid;
+  place-items: center;
+  height: 220px;
+  background:
+    radial-gradient(ellipse, rgba(var(--tint), 0.15), transparent 65%), #0d0d10;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.mhArt img {
+  height: 220px;
+  width: 100%;
+  object-fit: contain;
+}
+.mhPlate {
+  width: 148px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    #82b999 0 40%,
+    #312b28 40% 41%,
+    #eab077 41% 70%,
+    #312b28 70% 71%,
+    #f3dbab 71% 99%,
+    #312b28 99%
+  );
+  border: 10px solid #343437;
+  box-shadow:
+    0 0 0 2px #666,
+    0 14px 28px #0008,
+    inset 0 0 20px #0004;
+}
+.mhBars {
+  width: 78%;
+  height: 65%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 5%;
+}
+.mhBars i {
+  background: linear-gradient(var(--tone), rgba(var(--tint), 0.22));
+  border-radius: 9px;
+  width: 10%;
+  transform-origin: bottom;
+  animation: mhGrow 0.55s ease both;
+}
+.mh-voice .mhBars {
+  align-items: center;
+  gap: 3%;
+}
+.mh-voice .mhBars i {
+  transform-origin: center;
+  animation: mhGrow 0.8s ease-in-out infinite alternate;
+}
+.mhReveal {
+  border-radius: 14px;
+  padding: 16px;
+  margin-block: 12px;
+  background: linear-gradient(110deg, #593799, #32145c);
+  font-weight: 700;
+  animation: mhEnter 0.5s both;
+}
+.mhMeters,
+.mhArt,
+.mhFocus,
+.mhLinks a,
+.memberHome > .mhLead,
+.planDialog[open] .planTile {
+  animation: mhEnter 0.45s both;
+}
+.planDialog[open] .planTile:nth-child(2) {
+  animation-delay: 0.09s;
+}
+.planDialog[open] .planTile:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.planDialog .planTile[data-selected="true"] {
+  border-color: var(--tone);
+  background: linear-gradient(145deg, rgba(var(--tint), 0.18), transparent);
+}
+@keyframes mhEnter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mhPan {
+  to {
+    transform: scale(1.08) translateX(-1.5%);
+  }
+}
+@keyframes mhGrow {
+  from {
+    transform: scaleY(0.14);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (max-width: 1080px) {
+  .mhLead,
+  .mhPlus .mhLead,
+  .mhPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mhWelcome {
+    min-height: 270px;
+  }
+  .mhMeters {
+    gap: 12px;
+  }
+}
+@media (max-width: 670px) {
+  .mhPreview,
+  .mhMeters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mhBar {
+    padding: 12px;
+  }
+  .mhBar .mhRow {
+    gap: 6px;
+  }
+  .mhBar button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .mhArt,
+  .mhArt img {
+    height: 150px;
+  }
+  .mhPreview {
+    padding: 14px;
+  }
+  .mhLead,
+  .memberHome,
+  .mhPair {
+    gap: 12px;
+  }
+  .mhDays {
+    gap: 3px;
+  }
+  .mhDays button {
+    font-size: 14px;
+  }
+  .mhDays small {
+    font-size: 9px;
+  }
+  .mhWelcome {
+    min-height: 250px;
+  }
+  .mhNumbers {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memberBody *,
+  .memberBody *:before,
+  .mhReveal,
+  .mhMeters,
+  .planDialog .planTile {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+[data-motion="off"]
+  :is(
+    .memberBody *,
+    .mhWelcome:before,
+    .mhMeters,
+    .mhReveal,
+    .planDialog .planTile
+  ) {
+  animation: none !important;
+  transition: none !important;
+}
+[data-motion="off"] .mhWelcome:before {
+  animation: none !important;
+}
+
+.mhDetails summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--tone);
+}
+.mhDetails .mhNumbers {
+  margin-top: 14px;
+}
+.mhTime {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+.mhTime button {
+  background: transparent;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  color: #b8b6c0;
+}
+.mhTime i {
+  display: block;
+  width: 65%;
+  max-width: 25px;
+  background: var(--tone);
+  border-radius: 4px;
+  transform-origin: bottom;
+  animation: mhGrow 0.4s both;
+}
+.mhTime [aria-pressed="true"] small {
+  color: var(--tone);
+}
+.mhDays button[aria-pressed="true"] small {
+  color: #161319;
+  opacity: 1;
+}
+.mhLead .mhWelcome h2 {
+  font-size: clamp(38px, 4.2vw, 72px);
+}
+.mhPair .session {
+  min-height: 235px;
+}

@@ -1,0 +1,135 @@
+.weekLab {
+  margin-bottom: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background:
+    radial-gradient(ellipse at 95% 0, #ff682119, transparent 45%), #141619 !important;
+}
+.weekLab h2,
+.live h2 {
+  font-size: clamp(28px, 3vw, 48px);
+  line-height: 1.08;
+}
+.weekLab details,
+.labItem {
+  border-top: 1px solid #ffffff20;
+  padding: 14px 0;
+}
+.weekLab summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 6px 0;
+}
+.labFields,
+.dayGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.dayGrid {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+}
+.dayGrid button {
+  background: #ffffff08;
+  border: 1px solid #ffffff18;
+  border-radius: 16px;
+  padding: 14px 6px;
+  transition: transform 0.25s;
+}
+.dayGrid button:hover {
+  transform: translateY(-4px);
+}
+.dayGrid strong {
+  font-size: 26px;
+  display: block;
+}
+.dayGrid span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-size: 12px;
+}
+.labRow,
+.swapBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 14px 0;
+  min-width: 0;
+}
+.swapBox {
+  width: 100%;
+}
+.swapBox select,
+.labFields select,
+.weekLab input,
+.swapBox input {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+.labRow label,
+.labFields label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  min-width: 0;
+}
+.weekLab [aria-pressed="true"],
+.live [aria-pressed="true"] {
+  background: #ff6928 !important;
+  color: #120e0a !important;
+  border-color: #ff6928;
+}
+.weekLab [aria-pressed="true"] small {
+  color: inherit;
+}
+.timerRing {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.timerRing svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+.timerRing circle {
+  stroke: #ffffff1a;
+  stroke-width: 7;
+  fill: none;
+}
+.timerRing circle + circle {
+  stroke: #ff6928;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s;
+}
+.studio .move .line:has(.swapBox) {
+  flex-wrap: wrap;
+  display: flex;
+}
+#editor {
+  scroll-margin-top: 100px;
+}
+@media (max-width: 700px) {
+  .dayGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .studio .move .line:has(.chip) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .labRow > * {
+    max-width: 100%;
+  }
+}

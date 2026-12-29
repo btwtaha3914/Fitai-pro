@@ -1,0 +1,298 @@
+.figure .bodyMap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bodyMap g {
+  fill: transparent;
+  stroke: transparent;
+  cursor: pointer;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+}
+.bodyMap path {
+  pointer-events: all;
+}
+.bodyMap g:hover,
+.bodyMap g:focus-within {
+  fill: #ffb3528c;
+  stroke: #ffc381;
+  stroke-width: 2;
+}
+.bodyMap g.lit {
+  fill: #ff6100b8;
+  stroke: #ff9d48;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 8px #ff6a1077);
+}
+.bodyMap path:focus-visible {
+  outline: none;
+  stroke: #b7ff53;
+  stroke-width: 5;
+}
+.selection {
+  color: #ffa265;
+  font-weight: 650;
+  margin-top: 6px;
+}
+.atlas .row {
+  flex-wrap: wrap;
+}
+.atlas .row .btn {
+  margin: 0;
+  height: 43px;
+  padding: 0 15px;
+}
+.atlas .groupPicker {
+  padding: 12px 16px;
+}
+.atlas .filters select {
+  width: auto;
+  max-width: 100%;
+  flex: 1;
+  min-width: 145px;
+}
+.atlas .match[open] {
+  border-color: #ff70157a;
+}
+.atlas .match[open] summary:after {
+  content: "−";
+}
+.clip {
+  position: relative;
+  flex-shrink: 0;
+}
+.clip svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  filter: drop-shadow(0 2px 4px #000);
+  background: #0008;
+  border-radius: 50%;
+}
+.demo video,
+.live video {
+  width: 100%;
+  max-height: 50vh;
+  background: black;
+  border-radius: 10px;
+}
+.demo video {
+  margin-top: 14px;
+}
+.demo ol {
+  list-style: decimal;
+  padding-left: 22px;
+  font-size: 14px;
+  color: #ddd;
+  line-height: 1.6;
+}
+.demo li {
+  margin: 8px 0;
+}
+.demo small {
+  margin: 12px 0;
+}
+.demo p {
+  font-size: 14px;
+}
+.textGuide,
+.guideLabel,
+.hasVideo {
+  font-size: 12px;
+  color: #ffa463;
+}
+.exercise .hasVideo,
+.exercise .guideLabel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: #090909d9;
+  z-index: 1;
+}
+.exercise .hasVideo svg {
+  position: static;
+  display: block;
+}
+.exercise .hasVideo {
+  color: white;
+}
+.exercise:has(.guideLabel) {
+  background: linear-gradient(130deg, #351b10, #17181a 60%);
+}
+.exercise h3 {
+  overflow-wrap: anywhere;
+}
+dialog .circle {
+  z-index: 4;
+}
+dialog:has(.demo) article {
+  padding-top: 42px;
+}
+.inner:has(.exercise) .row {
+  flex-wrap: wrap;
+}
+@media (max-width: 650px) {
+  .atlas .row {
+    justify-content: space-between;
+  }
+  .atlas .filters select {
+    width: 100%;
+  }
+  .atlas .row .btn {
+    height: 38px;
+  }
+  .atlas .chip {
+    padding: 0 8px;
+  }
+  .exercise .hasVideo {
+    font-size: 10px;
+    top: 6px;
+    left: 6px;
+  }
+  .inner .exercise h3 {
+    font-size: 17px;
+  }
+  .inner .exercise {
+    min-height: 235px;
+  }
+  .atlas .match summary {
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bodyMap .lit {
+    animation: musclePulse 0.45s ease-out;
+  }
+}
+@keyframes musclePulse {
+  from {
+    fill: #ffcb6f;
+    filter: drop-shadow(0 0 14px #ff6c18);
+  }
+}
+
+.inner .cards .exercise {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 380px) {
+  .inner .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inner .cards .exercise {
+    aspect-ratio: auto;
+    height: 235px;
+  }
+}
+
+.stream {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 0;
+}
+.stream iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  min-height: 200px;
+  border: 0;
+  background: #000;
+  border-radius: 10px;
+}
+.stream small {
+  overflow-wrap: anywhere;
+}
+.live .stream {
+  padding: 15px;
+}
+.stream .more {
+  font-size: 13px;
+}
+dialog:has(.stream) {
+  width: min(94%, 760px);
+}
+.stream a {
+  margin-bottom: 10px;
+}
+
+.adminLib summary {
+  color: var(--accent);
+  font-weight: 700;
+}
+.adminLib fieldset,
+.adminLib form {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.adminFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  column-gap: 18px;
+  margin: 24px 0;
+}
+.adminLib select,
+.adminLib input {
+  max-width: 100%;
+}
+.adminLib textarea {
+  display: block;
+  width: 100%;
+  background: #0c0d0e;
+  border: 1px solid #454545;
+  border-radius: 8px;
+  padding: 12px;
+  color: white;
+}
+.prescription {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.prescription span {
+  background: #222327;
+  border: 1px solid #ffffff16;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.prescription b {
+  display: block;
+  color: var(--accent);
+  font-size: 20px;
+}
+.demo h3 {
+  font-size: 19px;
+  margin-top: 18px;
+}
+.technique {
+  border-left: 2px solid var(--accent);
+  padding: 0 16px;
+  margin-bottom: 22px;
+}
+.filters.libraryFilters {
+  grid-template-columns: minmax(150px, 2fr) repeat(3, minmax(0, 1fr)) auto;
+}
+@media (max-width: 1100px) {
+  .filters.libraryFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .libraryFilters input {
+    grid-column: 1/-1;
+  }
+  .libraryFilters .btn {
+    font-size: 12px;
+    padding: 10px;
+  }
+}

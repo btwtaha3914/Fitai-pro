@@ -1,0 +1,331 @@
+.pulsePage,
+.socialFeed,
+.socialRail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-content: start;
+}
+.pulsePage {
+  --stroke: 1px solid #ffffff19;
+  --lime: #bce982;
+}
+.pBox {
+  background: linear-gradient(130deg, #191b1e, #121315);
+  border: var(--stroke);
+  border-radius: 22px;
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 32px);
+  overflow-wrap: anywhere;
+}
+.pBox h3 {
+  font-size: clamp(25px, 2.4vw, 38px);
+  line-height: 1.12;
+}
+.pBox small,
+.pMetrics small,
+.pBox p {
+  display: block;
+  color: #bcbec4;
+}
+.pBox p {
+  margin: 13px 0;
+  white-space: pre-line;
+  line-height: 1.7;
+}
+.pRow,
+.pActions,
+.postAuthor,
+.entryAction,
+.postBadge,
+.commentForm,
+.pulsePage .chip,
+.moderation > summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.pActions,
+.pRow {
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.pRow {
+  justify-content: space-between;
+}
+.pActions {
+  align-items: center;
+}
+form.pActions {
+  align-items: end;
+}
+.pBox label {
+  font-size: 13px;
+  min-width: 0;
+  max-width: 100%;
+}
+.pBox select,
+.pBox input {
+  min-width: 0;
+  max-width: 100%;
+  width: auto;
+}
+.pBox label :is(input, select) {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.pBox :is(button, a):hover,
+.pBox a:not(.chip),
+.pBox summary:hover {
+  color: #ff8a41;
+}
+.pulsePage .chip[aria-pressed="true"],
+.pulsePage button.btn:hover {
+  background: var(--accent);
+  color: #15100b;
+}
+.pBox summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 12px 0;
+}
+.pLine,
+.pBox details {
+  border-top: var(--stroke);
+  padding: 12px 0;
+}
+.activityHero {
+  background:
+    radial-gradient(circle at 85% 0%, #fb631825, transparent 49%),
+    linear-gradient(125deg, #1b1d20, #111214);
+}
+.pMetrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.pMetrics > div {
+  padding: 16px;
+  background: #ffffff06;
+  border: var(--stroke);
+  border-radius: 16px;
+}
+.pMetrics strong {
+  font:
+    italic 800 clamp(30px, 3.6vw, 54px)/1.2 "Barlow Condensed",
+    sans-serif;
+  display: block;
+}
+.pMetrics > div:first-child strong,
+.coachBrief > svg,
+.socialRail svg {
+  color: var(--accent);
+}
+.pPair,
+.socialColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.heatGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+  margin: 14px 0;
+}
+.heatGrid button {
+  font-size: 13px;
+  font-weight: 700;
+  background: #ffffff0a;
+  border-radius: 9px;
+  min-height: 36px;
+}
+.heatGrid button.trained {
+  background: var(--lime);
+  color: #0c1510;
+}
+.heatGrid button[aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+}
+.coachBrief,
+.postBox {
+  background:
+    radial-gradient(ellipse at 100% 0, #414f283f, transparent 60%), #15181b;
+}
+.coachBrief h3,
+.socialRail h3 {
+  margin-top: 14px;
+}
+.coachBrief a {
+  margin: 16px 0 0;
+}
+.badgeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.badgeGrid > div {
+  border-radius: 16px;
+  border: var(--stroke);
+  background: #ffffff04;
+  padding: 20px;
+  color: #aaaaaf;
+  animation: studioEnter 0.4s both;
+}
+.badgeGrid .won,
+.postBadge {
+  background: linear-gradient(130deg, #ff781924, #ffab4209);
+  color: #ffab5b;
+  border: 1px solid #ff893545;
+}
+.badgeGrid h4 {
+  font-size: 17px;
+  font-weight: 750;
+  margin: 14px 0 6px;
+}
+.badgeGrid progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+  margin: 9px 0;
+}
+.badgeGrid a {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.socialColumns {
+  grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1fr);
+  align-items: start;
+}
+.socialRail {
+  position: sticky;
+  top: 18px;
+}
+.postBox textarea {
+  border: var(--stroke);
+  padding: 16px;
+  background: #0b0c0d;
+  border-radius: 16px;
+  width: 100%;
+  resize: vertical;
+}
+.postAuthor b {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #f85f1a, #802909);
+  color: white;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 750;
+}
+.postEntry p {
+  white-space: pre-wrap;
+}
+.postBadge {
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 12px;
+  width: fit-content;
+}
+.commentLine {
+  margin: 16px 0;
+  padding: 2px 16px 6px;
+  border-radius: 14px;
+  background: #ffffff06;
+}
+.commentLine .postAuthor b {
+  min-width: 30px;
+  height: 30px;
+  background: #47513f;
+}
+.commentForm {
+  margin-top: 16px;
+}
+.commentForm input {
+  flex: 1;
+}
+.entryAction {
+  font-size: 13px;
+  color: #b7b9bc;
+}
+.feedNotice {
+  position: sticky;
+  top: 12px;
+  background: #252b20;
+  color: #def7be;
+  padding: 14px 18px;
+  border-radius: 14px;
+  z-index: 1;
+}
+@media (max-width: 960px) {
+  .socialColumns,
+  .pPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .socialRail {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .pMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pMetrics > div {
+    padding: 10px;
+  }
+  .pBox label {
+    width: 100%;
+  }
+  .pBox .chip {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+  .heatGrid {
+    gap: 4px;
+  }
+  .pulsePage .pRow {
+    gap: 6px;
+  }
+  .pBox .pActions {
+    gap: 7px;
+  }
+  .pBox select {
+    font-size: 14px;
+  }
+  .commentForm {
+    flex-wrap: wrap;
+  }
+  .commentForm input {
+    flex-basis: 135px;
+  }
+  .postAuthor small {
+    font-size: 11px;
+  }
+  .badgeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .badgeGrid > div {
+    padding: 12px;
+  }
+  .badgeGrid h4 {
+    font-size: 15px;
+  }
+  .badgeGrid .more {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badgeGrid > div {
+    animation: none;
+  }
+}
+[data-motion="off"] .badgeGrid > div {
+  animation: none;
+}

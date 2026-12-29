@@ -1,0 +1,401 @@
+.kitchen {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  --mint: #bddd85;
+  --edge: 1px solid #ffffff1f;
+}
+.kitchen p,
+.recipeModal p {
+  color: #c4c6c8;
+  line-height: 1.65;
+  margin: 12px 0;
+}
+.kitchen small {
+  display: block;
+  font-size: 12px;
+  color: #abafb3;
+}
+.kitchen h3 {
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1.12;
+}
+.foodHero,
+.foodCard,
+.foodPrefs,
+.kitchen .diaryBox,
+.recipeModal {
+  border: var(--edge);
+  border-radius: 24px;
+  padding: clamp(17px, 3vw, 36px);
+  background: #141517;
+  min-width: 0;
+  margin: 0;
+}
+.foodHero {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 15%, #45522577, transparent 60%),
+    linear-gradient(125deg, #151b19, #101211);
+  overflow: hidden;
+}
+.foodHero h2 {
+  font-size: clamp(42px, 5vw, 78px);
+  margin: 12px 0;
+  line-height: 1;
+}
+.plateArt {
+  width: 95%;
+  max-width: 315px;
+  justify-self: center;
+  filter: drop-shadow(0 15px 18px #0009);
+  animation: plateFloat 9s ease-in-out infinite alternate;
+}
+@keyframes plateFloat {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: translateY(-7px) rotate(7deg);
+  }
+}
+.macroBand {
+  display: flex;
+  gap: clamp(10px, 2.2vw, 32px);
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+.macroBand span {
+  font-size: 12px;
+  color: #cbd0c7;
+}
+.macroBand b {
+  display: block;
+  color: var(--mint);
+  font-size: clamp(21px, 2.7vw, 36px);
+  font-variant-numeric: tabular-nums;
+}
+.foodActions,
+.foodRow,
+.foodPrefs summary,
+.kitchen .chip,
+.foodSearch,
+.basketLine,
+.slotTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.foodActions,
+.foodRow {
+  flex-wrap: wrap;
+}
+.foodActions {
+  margin: 14px 0;
+}
+.foodRow {
+  justify-content: space-between;
+}
+.foodPrefs {
+  padding-block: 18px;
+}
+.foodPrefs summary,
+.foodLibrary summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+.foodPrefs summary svg {
+  color: var(--accent);
+  flex: none;
+}
+.foodPrefs fieldset {
+  min-width: 0;
+  padding-top: 18px;
+}
+.kitchen label {
+  font-size: 14px;
+}
+.kitchen :is(input, select) {
+  max-width: 100%;
+  min-width: 0;
+}
+.kitchen .chip {
+  font-size: 13px;
+}
+.kitchen .chip[aria-pressed="true"],
+.mealWeek button[aria-pressed="true"],
+.ingredientGrid button[aria-pressed="true"] {
+  background: #ff7015;
+  color: #111;
+  border-color: transparent;
+}
+.foodMessage:empty {
+  display: none;
+}
+.kitchen .foodMessage {
+  margin: 0;
+  color: var(--mint);
+  font-size: 14px;
+}
+.mealWeek {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 18px 0;
+}
+.mealWeek button {
+  background: #ffffff08;
+  border-radius: 14px;
+  padding: 14px 0;
+  transition: transform 0.25s;
+}
+.mealWeek button:hover {
+  transform: translateY(-3px);
+}
+.mealWeek strong {
+  font-size: 22px;
+}
+.mealWeek button[aria-pressed="true"] small {
+  color: #111;
+}
+.mealWeek span {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 4px;
+}
+.mealWeek i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.18;
+}
+.mealWeek i.filled {
+  opacity: 1;
+}
+.mealSlots,
+.recipeGrid,
+.foodFacts,
+.ingredientGrid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+}
+.mealSlots > div,
+.dish,
+.foodFacts span {
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(130deg, #232527, #191b1e);
+  border: var(--edge);
+  min-width: 0;
+}
+.mealSlots small,
+.dish small:first-child,
+.recipeModal small {
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+  color: var(--mint);
+  font-weight: 700;
+}
+.mealSlots span,
+.mealSlots .foodActions,
+.dish .foodRow:last-child {
+  font-size: 13px;
+}
+.mealSlots .foodActions {
+  justify-content: space-between;
+  margin: 10px 0 0;
+}
+.slotTitle,
+.dishTitle {
+  font-weight: 700;
+  text-align: left;
+  margin: 12px 0;
+  line-height: 1.25;
+}
+.kitchen a:not(.chip),
+.dish button:hover,
+.mealSlots button:hover,
+.dish button[aria-pressed="true"],
+.mealSlots strong {
+  color: #ff914e;
+}
+.foodSearch {
+  padding: 0 14px;
+  background: #0c0d0f;
+  border-radius: 12px;
+  border: var(--edge);
+  margin: 20px 0;
+}
+.foodSearch input {
+  background: transparent;
+  border: none;
+  width: 100%;
+  margin: 0;
+}
+.foodLibrary {
+  scroll-margin-top: 20px;
+}
+.recipeGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr));
+  margin-top: 20px;
+}
+.dish {
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 3px #bddd8566;
+  animation: studioEnter 0.35s ease both;
+}
+.dish:nth-child(3n + 2) {
+  box-shadow: inset 0 3px #ff701599;
+}
+.dish:nth-child(3n) {
+  box-shadow: inset 0 3px #75baf399;
+}
+.dishTitle {
+  font-size: 20px;
+}
+.dish p {
+  font-size: 14px;
+  margin: 0 0 7px;
+}
+.dish .foodRow:last-child {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.ingredientGrid {
+  grid-template-columns: 1fr 1.5fr;
+  gap: 24px;
+}
+.ingredientGrid > div:first-child {
+  display: grid;
+  max-height: 470px;
+  overflow: auto;
+  gap: 6px;
+  align-content: start;
+}
+.ingredientGrid button {
+  padding: 12px 14px;
+  text-align: left;
+  background: #ffffff08;
+  border-radius: 9px;
+}
+.foodFacts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 18px 0;
+  gap: 8px;
+}
+.foodFacts span {
+  font-size: 12px;
+  color: #bdc0c4;
+  padding: 11px;
+}
+.foodFacts strong {
+  display: block;
+  color: white;
+  font-size: 15px;
+}
+.basketLine {
+  border-bottom: var(--edge);
+  padding: 12px 0;
+}
+.basketLine b {
+  margin-left: auto;
+}
+.kitchen .basketLine input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.basketLine:has(input:checked) {
+  text-decoration: line-through;
+  color: #999;
+}
+.kitchen .diaryBox {
+  background: linear-gradient(115deg, #101a20, #152932);
+  scroll-margin-top: 20px;
+}
+.recipeModal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(550px, 94vw);
+  max-height: 87dvh;
+  overflow-y: auto;
+  color: white;
+}
+.recipeModal::backdrop {
+  background: #000b;
+  backdrop-filter: blur(6px);
+}
+.recipeModal h3 {
+  margin: 15px 0;
+}
+@media (max-width: 760px) {
+  .foodHero {
+    grid-template-columns: 1fr;
+    position: relative;
+  }
+  .foodHero > div {
+    position: relative;
+    z-index: 1;
+  }
+  .plateArt {
+    position: absolute;
+    right: -60px;
+    top: -45px;
+    width: 190px;
+    opacity: 0.28;
+  }
+  .mealWeek {
+    gap: 4px;
+  }
+  .mealWeek button {
+    padding: 10px 0;
+    border-radius: 8px;
+  }
+  .mealWeek strong {
+    font-size: 17px;
+  }
+  .mealWeek small {
+    font-size: 10px;
+  }
+  .ingredientGrid {
+    grid-template-columns: 1fr;
+  }
+  .ingredientGrid > div:first-child {
+    max-height: 155px;
+  }
+  .foodFacts span {
+    padding: 8px;
+  }
+  .foodFacts strong {
+    font-size: 13px;
+  }
+  .kitchen .foodActions {
+    gap: 6px;
+  }
+  .kitchen .chip {
+    padding: 9px 11px;
+  }
+  .mealSlots > div {
+    padding: 13px;
+  }
+  .kitchen .diaryBox input {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plateArt,
+  .dish {
+    animation: none;
+  }
+}
+[data-motion="off"] .plateArt,
+[data-motion="off"] .dish {
+  animation: none;
+}
